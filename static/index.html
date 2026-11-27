@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mercadito P&amp;P</title>
+<meta name="description" content="Caja y bodega del Mercadito P&P">
+<meta name="theme-color" content="#136b39">
+<link rel="icon" href="/logo.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/styles.css?v=12">
+</head>
+<body>
+
+<!-- ============ LOGIN / PRIMERA VEZ ============ -->
+<section id="pantalla-login" class="pantalla oculta">
+  <div class="login-caja">
+    <img src="/logo.svg" alt="Mercadito P&P" class="login-logo">
+    <h1 class="login-titulo">Mercadito P&amp;P</h1>
+    <p id="login-subtitulo" class="login-sub">Ingresa para vender</p>
+    <label class="campo">
+      <span>Nombre de usuario</span>
+      <input id="login-usuario" type="text" autocomplete="username" autocapitalize="none" inputmode="text">
+    </label>
+    <label class="campo">
+      <span>Clave (números)</span>
+      <input id="login-pin" type="password" inputmode="numeric" autocomplete="current-password">
+    </label>
+    <button id="btn-entrar" class="btn btn-primario btn-enorme">ENTRAR</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="pantalla-app" class="pantalla oculta">
+  <header class="topbar">
+    <button class="btn-volver oculta" id="btn-volver" aria-label="Volver">&#8592; Atrás</button>
+    <img src="/logo.svg" alt="" class="topbar-logo">
+    <span class="topbar-nombre">Mercadito P&amp;P</span>
+    <span id="sello-demo" class="sello-demo oculta">MODO DEMO</span>
+    <span class="topbar-espacio"></span>
+    <button class="btn-letra" id="btn-letra-menos" aria-label="Letra más chica">A&#8722;</button>
+    <button class="btn-letra" id="btn-letra-mas" aria-label="Letra más grande">A+</button>
+    <button class="btn-salir" id="btn-salir" aria-label="Salir">Salir</button>
+  </header>
+
+  <!-- ---- INICIO ---- -->
+  <main id="vista-inicio" class="vista">
+    <button id="aviso-stock" class="aviso-stock oculta" data-ir="resumen">
+      <span class="aviso-icono">⚠️</span>
+      <span id="aviso-stock-texto">Hay productos con stock crítico</span>
+    </button>
+    <div class="menu-grande">
+      <button class="tarjeta-grande verde" data-ir="vender">
+        <span class="icono">🛒</span><span class="rotulo">VENDER</span>
+      </button>
+      <button class="tarjeta-grande azul" data-ir="productos">
+        <span class="icono">📦</span><span class="rotulo">PRODUCTOS</span>
+      </button>
+      <button class="tarjeta-grande naranjo" data-ir="recepcion">
+        <span class="icono">📥</span><span class="rotulo">MERCADERÍA</span>
+      </button>
+      <button class="tarjeta-grande morado" data-ir="resumen">
+        <span class="icono">📊</span><span class="rotulo">INFORMES</span>
+      </button>
+      <button class="tarjeta-grande turquesa ancho-doble" data-ir="proveedores">
+        <span class="icono">🚚</span><span class="rotulo">PROVEEDORES</span>
+      </button>
+    </div>
+    <p class="pie-inicio" id="resumen-rapido"></p>
+  </main>
+
+  <!-- ---- VENDER ---- -->
+  <main id="vista-vender" class="vista oculta">
+    <input id="buscar-vender" class="buscador" type="search" placeholder="Buscar producto">
+    <div class="fila-codigo">
+      <input id="codigo-barras" class="buscador campo-codigo" type="text" inputmode="numeric"
+             autocomplete="off" enterkeyhint="done" aria-label="Agregar producto por código de barras"
+             placeholder="Escanea el código y suma solo">
+      <button id="btn-codigo" class="btn btn-gris btn-codigo" aria-label="Agregar producto por código">＋</button>
+    </div>
+    <div id="grilla-vender" class="grilla-productos" aria-live="polite"></div>
+    <aside class="ticket tienda-oculta" id="ticket">
+      <button class="ticket-cabecera" id="btn-ticket-plegar" aria-expanded="false">
+        <span><span class="ico">🛒</span> Boleta <span id="ticket-cuenta"></span></span>
+        <span class="ticket-consejo">Toca para ver / cobrar</span>
+      </button>
+      <h2 class="ticket-titulo">Boleta</h2>
+      <div id="ticket-lineas" class="ticket-lineas"></div>
+      <div class="ticket-total">
+        <span>TOTAL</span><strong id="ticket-total">$0</strong>
+      </div>
+      <div class="ticket-pagos" role="group" aria-label="Forma de pago">
+        <button class="btn pago activo" data-pago="efectivo"><span class="ico">💵</span> Efectivo</button>
+        <button class="btn pago" data-pago="debito"><span class="ico">💳</span> Débito</button>
+      </div>
+      <button id="btn-cobrar" class="btn btn-primario btn-enorme">COBRAR</button>
+      <button id="btn-vaciar" class="btn btn-gris">Vaciar</button>
+    </aside>
+  </main>
+
+  <!-- ---- PRODUCTOS ---- -->
+  <main id="vista-productos" class="vista oculta">
+    <button id="btn-agregar-producto" class="btn btn-primario btn-grande ancho"><span class="ico">➕</span> AGREGAR PRODUCTO</button>
+    <button id="btn-importar" class="btn btn-gris ancho"><span class="ico">📄</span> Importar planilla de Excel</button>
+    <input id="buscar-productos" class="buscador" type="search" placeholder="Buscar producto...">
+    <div class="filtros" id="filtros-productos" role="group" aria-label="Filtrar mercadería por stock">
+      <button class="filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="filtro" data-filtro="bajo" aria-pressed="false">Stock bajo <span class="filtro-n" id="filtro-bajo-n">0</span></button>
+      <button class="filtro" data-filtro="sin" aria-pressed="false">Sin stock <span class="filtro-n" id="filtro-sin-n">0</span></button>
+    </div>
+    <button id="btn-demo" class="btn ancho" style="background:var(--amarillo);color:#22282a"><span class="ico">🧪</span> Cargar 30 productos de prueba</button>
+    <div id="lista-productos" class="lista-productos"></div>
+  </main>
+
+  <!-- ---- PROVEEDORES ---- -->
+  <main id="vista-proveedores" class="vista oculta">
+    <button id="btn-agregar-proveedor" class="btn btn-primario btn-grande ancho"><span class="ico">➕</span> AGREGAR PROVEEDOR</button>
+    <input id="buscar-proveedores" class="buscador" type="search" placeholder="Buscar proveedor...">
+    <p class="ayuda" id="proveedores-total"></p>
+    <div id="lista-proveedores" class="lista-productos"></div>
+    <p class="ayuda">Un proveedor con productos no se borra: se da de baja para conservar de dónde vino cada compra.</p>
+  </main>
+
+  <!-- ---- RECEPCIÓN ---- -->
+  <main id="vista-recepcion" class="vista oculta">
+    <div class="tabs">
+      <button class="tab activo" data-tab="recibir">Recibir</button>
+      <button class="tab" data-tab="contar">Contar</button>
+      <button class="tab" data-tab="reponer">Reponer</button>
+    </div>
+
+    <section id="panel-recibir">
+    <p class="ayuda">Escanea o busca lo que llegó, pon cuántas unidades y a qué costo. Al final guardas todo junto con el documento del proveedor.</p>
+    <label class="campo"><span>Proveedor (opcional)</span>
+      <select id="rec-prov"><option value="0">Sin proveedor</option></select>
+    </label>
+    <label class="campo"><span>Documento: factura, guía o boleta (opcional)</span>
+      <input id="rec-doc" type="text" maxlength="60" placeholder="Ej: F-1001">
+    </label>
+    <input id="buscar-recepcion" class="buscador" type="search" placeholder="Escanea o busca el producto...">
+    <div id="lista-recepcion" class="lista-productos"></div>
+
+    <section id="rec-carro" class="rec-carro oculta">
+      <h3 class="subtitulo">Lo que está entrando</h3>
+      <div id="rec-lineas"></div>
+      <p class="rec-total" id="rec-total"></p>
+      <button id="btn-guardar-recepcion" class="btn btn-primario btn-enorme">GUARDAR RECEPCIÓN</button>
+      <button id="btn-vaciar-recepcion" class="btn btn-gris">Vaciar</button>
+    </section>
+    </section>
+
+    <section id="panel-contar" class="oculta">
+      <p class="ayuda">Escribe cuántos hay de verdad. La diferencia queda registrada en el kardex con su costo, así se sabe por qué cambió el stock.</p>
+      <input id="buscar-conteo" class="buscador" type="search" placeholder="Buscar producto para contar...">
+      <div id="lista-conteo" class="lista-productos"></div>
+      <section id="conteo-resumen" class="rec-carro oculta">
+        <p class="rec-total" id="conteo-total"></p>
+        <button id="btn-guardar-conteo" class="btn btn-primario btn-enorme">GUARDAR CONTEO</button>
+        <button id="btn-vaciar-conteo" class="btn btn-gris">Vaciar</button>
+      </section>
+    </section>
+
+    <section id="panel-reponer" class="oculta">
+      <p class="ayuda">Lo que hay que pedir y cuándo, según lo que vendes y lo que demora el proveedor. El punto de reorden es la venta diaria por el plazo de entrega, más tu stock mínimo.</p>
+      <p class="rec-total" id="rep-total"></p>
+      <div id="lista-reponer" class="lista-productos"></div>
+    </section>
+  </main>
+
+  <!-- ---- INFORMES (resumen + rankings + respaldos) ---- -->
+  <main id="vista-resumen" class="vista oculta">
+    <section class="filtro-fechas" role="group" aria-label="Rango de fechas">
+      <button class="chip activo" data-rango="hoy">Hoy</button>
+      <button class="chip" data-rango="ayer">Ayer</button>
+      <button class="chip" data-rango="7d">7 días</button>
+      <button class="chip" data-rango="mes">Este mes</button>
+      <button class="chip" data-rango="anio">Este año</button>
+      <button class="chip" data-rango="todo">Todo</button>
+    </section>
+    <div class="rango-manual">
+      <label class="campo-fecha">Desde <input type="date" id="f-desde"></label>
+      <label class="campo-fecha">Hasta <input type="date" id="f-hasta"></label>
+      <button id="btn-aplicar-rango" class="btn btn-gris">VER</button>
+    </div>
+    <p id="rango-texto" class="ayuda"></p>
+
+    <div id="aviso-costos" class="aviso-costos oculta">
+      <span id="aviso-costos-texto"></span>
+      <button id="btn-ir-productos" class="btn btn-gris">Cargar costos</button>
+    </div>
+
+    <div class="resumen-cajas">
+      <div class="caja-resumen verde">
+        <span class="caja-num" id="res-total">$0</span>
+        <span class="caja-etiqueta">Vendido</span>
+      </div>
+      <div class="caja-resumen azul">
+        <span class="caja-num" id="res-n">0</span>
+        <span class="caja-etiqueta">Boletas</span>
+      </div>
+      <div class="caja-resumen morado">
+        <span class="caja-num" id="res-prom">$0</span>
+        <span class="caja-etiqueta">Promedio por boleta</span>
+      </div>
+    </div>
+
+    <div class="caja-utilidad">
+      <div class="util-fila destacada"><span>Ganancia en el rango</span><b id="res-margen">$0</b></div>
+      <div class="util-fila"><span>Costó la mercadería vendida</span><b id="res-costo">$0</b></div>
+      <div class="util-fila"><span>Plata dormida en la bodega</span><b id="res-inventario">$0</b></div>
+      <p id="res-margen-nota" class="ayuda"></p>
+    </div>
+
+    <h2 class="subtitulo"><span class="ico">📊</span> Cómo se movió</h2>
+    <div class="graficas">
+      <div class="graf-bloque">
+        <h3 class="subtitulo-sm">Cómo pagaron</h3>
+        <div id="dona-pagos" class="dona" role="img" aria-label="Reparto por forma de pago"></div>
+        <ul id="res-pagos" class="lista-simple leyenda"></ul>
+      </div>
+      <div class="graf-bloque">
+        <h3 class="subtitulo-sm">Ventas por día</h3>
+        <div id="res-dias" class="barras"></div>
+      </div>
+    </div>
+
+    <h2 class="subtitulo"><span class="ico">🏆</span> Ranking de ventas</h2>
+    <p class="ayuda">Qué se vende más en este rango, por plata y por unidades.</p>
+    <div class="tabla-envoltura">
+      <table class="tabla" id="tabla-ranking">
+        <thead><tr><th>#</th><th>Producto</th><th>Unid.</th><th>Monto</th><th>%</th></tr></thead>
+        <tbody id="tabla-ranking-body"></tbody>
+      </table>
+    </div>
+
+    <h2 class="subtitulo"><span class="ico">📅</span> Detalle por día</h2>
+    <ul id="res-dias-lista" class="lista-simple"></ul>
+
+    <h2 class="subtitulo"><span class="ico">🧾</span> Ventas de hoy</h2>
+    <p class="ayuda">Si una boleta salió mal, se anula: deja de contar y el stock vuelve solo.</p>
+    <ul id="lista-ventas-hoy" class="lista-simple lista-ventas"></ul>
+
+    <h2 class="subtitulo"><span class="ico">💵</span> Cierre de caja de hoy</h2>
+    <div class="caja-cierre">
+      <div class="cierre-fila"><span>Efectivo</span><b id="cierre-efectivo">$0</b></div>
+      <div class="cierre-fila"><span>Débito</span><b id="cierre-debito">$0</b></div>
+      <div class="cierre-fila"><span>Transferencia</span><b id="cierre-transf">$0</b></div>
+      <div class="cierre-fila total"><span>Total del día</span><b id="cierre-total">$0</b></div>
+      <label class="campo-fecha cierre-contado">Conté en la caja
+        <input type="number" id="cierre-contado" inputmode="numeric" min="0" step="10" placeholder="0">
+      </label>
+      <p id="cierre-diferencia" class="cierre-diferencia oculta"></p>
+      <button id="btn-cerrar-caja" class="btn btn-primario btn-grande">GUARDAR CIERRE DE HOY</button>
+      <p id="cierre-guardado" class="ayuda"></p>
+    </div>
+
+    <h2 class="subtitulo"><span class="ico">📦</span> Ranking de inventario</h2>
+    <p class="ayuda">Toca un número o la categoría para corregirlo. Se guarda solo.</p>
+    <div class="filtro-inventario">
+      <label class="campo-fecha">Categoría
+        <select id="inv-categoria"><option value="">Todas</option></select>
+      </label>
+      <label class="campo-fecha">Orden
+        <select id="inv-orden">
+          <option value="valor">Por plata en bodega</option>
+          <option value="stock">Por unidades</option>
+          <option value="precio">Por precio</option>
+          <option value="nombre">Por nombre</option>
+        </select>
+      </label>
+    </div>
+    <p class="ayuda solo-angosto">Desliza la tabla hacia el lado para ver el costo, el valor y el margen.</p>
+    <div class="tabla-envoltura">
+      <table class="tabla tabla-editable" id="tabla-inventario">
+        <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Costo</th><th>Stock</th><th>Aviso</th><th>Valor</th><th>Margen</th></tr></thead>
+        <tbody id="tabla-inventario-body"></tbody>
+      </table>
+    </div>
+    <p id="inv-total" class="ayuda"></p>
+    <div class="acciones-inventario">
+      <button id="btn-exportar" class="btn btn-gris"><span class="ico">⬇️</span> Descargar Excel del inventario</button>
+      <button id="btn-importar-2" class="btn btn-gris"><span class="ico">📄</span> Cargar planilla de Excel</button>
+    </div>
+
+    <h2 class="subtitulo"><span class="ico">⚠️</span> Stock crítico</h2>
+    <ul id="res-bajo" class="lista-simple"></ul>
+
+    <details class="bloque-respaldos">
+      <summary><span class="ico">🛟</span> Respaldos (copias de seguridad)</summary>
+      <p class="ayuda">Se guarda una copia automática todos los días y antes de cada carga de planilla.</p>
+      <button id="btn-respaldo" class="btn btn-primario">HACER UN RESPALDO AHORA</button>
+      <ul id="lista-respaldos" class="lista-simple"></ul>
+      <details class="bloque-avanzado">
+        <summary>Opciones avanzadas</summary>
+        <p class="ayuda">Volver a una copia anterior reemplaza los datos actuales. Primero se guarda una copia de lo que hay hoy.</p>
+        <select id="sel-restaurar" class="campo-archivo"></select>
+        <button id="btn-restaurar" class="btn btn-peligro">RESTAURAR ESA COPIA</button>
+      </details>
+    </details>
+  </main>
+</section>
+
+<!-- ============ OVERLAYS ============ -->
+<div id="overlay-editor" class="overlay oculta">
+  <div class="modal">
+    <h2 id="editor-titulo" class="subtitulo">Producto</h2>
+    <label class="campo"><span>Nombre</span><input id="ed-nombre" type="text" maxlength="120"></label>
+    <label class="campo"><span>Precio de venta ($)</span><input id="ed-precio" type="number" inputmode="numeric" min="0" step="1"></label>
+    <label class="campo"><span>Precio de compra o costo ($)</span><input id="ed-costo" type="number" inputmode="numeric" min="0" step="1" placeholder="Cuánto te costó a ti"></label>
+    <label class="campo"><span>Cómo se vende</span>
+      <select id="ed-unidad">
+        <option value="und">Unidad</option>
+        <option value="pastilla">Pastilla</option>
+        <option value="caja">Caja</option>
+        <option value="kilo">Kilo</option>
+        <option value="litro">Litro</option>
+        <option value="docena">Docena</option>
+      </select>
+    </label>
+    <label class="campo"><span>Stock (cuántos hay)</span><input id="ed-stock" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label class="campo"><span>Categoría</span><input id="ed-categoria" type="text" maxlength="60" list="lista-categorias" placeholder="Ej: Bebidas"></label>
+    <datalist id="lista-categorias"></datalist>
+    <label class="campo"><span>Avisar cuando queden menos de…</span><input id="ed-minimo" type="number" inputmode="decimal" min="0" step="any" placeholder="5"></label>
+    <label class="campo"><span>Código de barra (opcional)</span><input id="ed-codigo" type="text" inputmode="numeric" maxlength="64"></label>
+    <label class="campo"><span>Proveedor (opcional)</span>
+      <select id="ed-proveedor"><option value="0">Sin proveedor</option></select>
+    </label>
+    <label class="campo"><span>Código que usa el proveedor (opcional)</span><input id="ed-sku" type="text" maxlength="60" placeholder="Su código en la factura"></label>
+    <button id="btn-guardar-producto" class="btn btn-primario btn-enorme">GUARDAR</button>
+    <button id="btn-ver-movimientos" class="btn btn-gris oculta">Ver movimientos de este producto</button>
+    <button id="btn-cerrar-editor" class="btn btn-gris">Cerrar sin guardar</button>
+    <button id="btn-borrar-producto" class="btn btn-peligro oculta">Borrar este producto</button>
+    <div id="confirmar-borrar" class="oculta">
+      <p class="error">¿Seguro que quieres borrarlo? Ya no aparecerá en la lista.</p>
+      <button id="btn-borrar-si" class="btn btn-peligro">Sí, borrar</button>
+      <button id="btn-borrar-no" class="btn btn-gris">No, volver</button>
+    </div>
+  </div>
+</div>
+
+<div id="overlay-proveedor" class="overlay oculta">
+  <div class="modal">
+    <h2 id="prov-titulo" class="subtitulo">Proveedor</h2>
+    <label class="campo"><span>Nombre</span><input id="pv-nombre" type="text" maxlength="80"></label>
+    <label class="campo"><span>RUT (opcional)</span><input id="pv-rut" type="text" maxlength="20" placeholder="76.123.456-7"></label>
+    <label class="campo"><span>Con quién hablas (opcional)</span><input id="pv-contacto" type="text" maxlength="80" placeholder="Nombre del vendedor"></label>
+    <label class="campo"><span>Teléfono (opcional)</span><input id="pv-telefono" type="tel" maxlength="40"></label>
+    <label class="campo"><span>Dirección (opcional)</span><input id="pv-direccion" type="text" maxlength="120"></label>
+    <label class="campo"><span>Se le paga a (días)</span><input id="pv-pago" type="number" inputmode="numeric" min="0" max="365" step="1" placeholder="0 = al contado"></label>
+    <label class="campo"><span>Demora en traer (días)</span><input id="pv-entrega" type="number" inputmode="numeric" min="0" max="365" step="1" placeholder="0 = el mismo día"></label>
+    <label class="campo"><span>Notas (opcional)</span><input id="pv-notas" type="text" maxlength="300" placeholder="Ej: entrega los martes"></label>
+    <button id="btn-guardar-proveedor" class="btn btn-primario btn-enorme">GUARDAR</button>
+    <button id="btn-cerrar-proveedor" class="btn btn-gris">Cerrar sin guardar</button>
+    <button id="btn-borrar-proveedor" class="btn btn-peligro oculta">Borrar este proveedor</button>
+    <div id="confirmar-borrar-proveedor" class="oculta">
+      <p class="error">¿Seguro? Si tiene productos, se dará de baja y se conservará su historial.</p>
+      <button id="btn-borrar-prov-si" class="btn btn-peligro">Sí, borrar</button>
+      <button id="btn-borrar-prov-no" class="btn btn-gris">No, volver</button>
+    </div>
+  </div>
+</div>
+
+<div id="overlay-kardex" class="overlay oculta">
+  <div class="modal">
+    <h2 class="subtitulo">Movimientos</h2>
+    <p class="rec-producto" id="kar-nombre"></p>
+    <div id="kar-lista" class="kar-lista"></div>
+    <button id="btn-cerrar-kardex" class="btn btn-gris">Cerrar</button>
+  </div>
+</div>
+
+<div id="overlay-recepcion" class="overlay oculta">
+  <div class="modal">
+    <h2 id="rec-titulo" class="subtitulo">¿Cuántos llegaron?</h2>
+    <p class="rec-producto" id="rec-nombre"></p>
+    <p class="rec-stock">Hay <strong id="rec-stock">0</strong> ahora</p>
+    <div class="stepper">
+      <button id="rec-menos" class="btn btn-paso" aria-label="Menos">−</button>
+      <input id="rec-cantidad" type="number" inputmode="decimal" min="1" step="any" value="1">
+      <button id="rec-mas" class="btn btn-paso" aria-label="Más">+</button>
+    </div>
+    <label class="campo"><span>Cuánto cuesta cada uno ($)</span>
+      <input id="rec-costo" type="number" inputmode="numeric" min="0" step="1" placeholder="Costo de compra">
+    </label>
+    <button id="btn-agregar-linea" class="btn btn-primario btn-enorme">AGREGAR A LA RECEPCIÓN</button>
+    <button id="btn-cerrar-recepcion" class="btn btn-gris">Cerrar</button>
+  </div>
+</div>
+
+<div id="overlay-importar" class="overlay oculta">
+  <div class="modal">
+    <h2 class="subtitulo">Importar planilla</h2>
+    <p class="ayuda">Sube tu archivo <strong>Excel (.xlsx)</strong> o un CSV con columnas:
+      <strong>nombre, precio, stock, codigo, categoria, stock_minimo</strong>.
+      Puedes usar el Excel que descargaste de aquí mismo. Primero lo revisamos, después se guarda.</p>
+    <input id="imp-archivo" type="file" accept=".xlsx,.xlsm,.csv,.txt" class="campo-archivo">
+    <p class="ayuda">— o pega aquí las líneas —</p>
+    <textarea id="imp-texto" rows="8" placeholder="nombre,precio,stock,codigo&#10;Pan,1200,10"></textarea>
+    <button id="btn-imp-revisar" class="btn btn-primario btn-grande">REVISAR</button>
+    <div id="imp-resultado" class="oculta"></div>
+    <button id="btn-cerrar-importar" class="btn btn-gris">Cerrar</button>
+  </div>
+</div>
+
+<div id="overlay-venta-ok" class="overlay oculta">
+  <div class="modal modal-exito">
+    <p class="exito-icono"><span class="ico">✅</span></p>
+    <p class="exito-texto">Venta registrada</p>
+    <p class="exito-total" id="venta-ok-total"></p>
+    <button id="btn-venta-continuar" class="btn btn-primario btn-enorme">SEGUIR VENDIENDO</button>
+  </div>
+</div>
+
+<div id="overlay-anular" class="overlay oculta">
+  <div class="modal">
+    <h2 class="subtitulo">Anular esta boleta</h2>
+    <p class="rec-producto" id="anular-texto"></p>
+    <p class="ayuda">Deja de contar en los informes y el stock vuelve a la bodega. No se borra: queda registrada como anulada.</p>
+    <button id="btn-confirmar-anular" class="btn btn-peligro btn-grande">SÍ, ANULAR</button>
+    <button id="btn-cancelar-anular" class="btn btn-gris">Mejor no</button>
+  </div>
+</div>
+
+<div id="toast" class="toast oculta" role="status"></div>
+
+<script src="/app.js?v=13"></script>
+</body>
+</html>

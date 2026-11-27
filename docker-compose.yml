@@ -1,0 +1,36 @@
+x-casaos:
+    architectures:
+        - amd64
+    author: Nek
+    category: Business
+    developer: Nek
+    icon: http://192.168.1.112/img/icons/mercadito-pp.svg
+    index: /
+    is_uncontrolled: true
+    main: mercadito
+    port_map: "8090"
+    scheme: http
+    tagline:
+        en_us: Caja y bodega del Mercadito P&P
+    title:
+        en_us: Mercadito P&P
+    tips:
+        before_install:
+            en_us: Locally built image, port 8090.
+    volumes: []
+    screenshot_link: []
+
+services:
+  mercadito:
+    container_name: mercadito-pp
+    build: .
+    image: mercadito-pp:3.0.0
+    restart: unless-stopped
+    ports:
+      - "8090:8000"
+    volumes:
+      - ./datos:/datos
+    environment:
+      DB_PATH: /datos/mercadito.db
+      # Chile continental: el "hoy" de los informes y del respaldo diario
+      TZ: America/Santiago

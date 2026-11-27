@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 204 204" role="img" aria-label="Mercadito P&amp;P">
+  <!-- Escudo verde festoneado -->
+  <g fill="#35a63e">
+    <circle cx="102" cy="102" r="94"/>
+    <circle cx="192" cy="102" r="14"/>
+    <circle cx="185.15" cy="136.44" r="14"/>
+    <circle cx="165.64" cy="165.64" r="14"/>
+    <circle cx="136.44" cy="185.15" r="14"/>
+    <circle cx="102" cy="192" r="14"/>
+    <circle cx="67.56" cy="185.15" r="14"/>
+    <circle cx="38.36" cy="165.64" r="14"/>
+    <circle cx="18.85" cy="136.44" r="14"/>
+    <circle cx="12" cy="102" r="14"/>
+    <circle cx="18.85" cy="67.56" r="14"/>
+    <circle cx="38.36" cy="38.36" r="14"/>
+    <circle cx="67.56" cy="18.85" r="14"/>
+    <circle cx="102" cy="12" r="14"/>
+    <circle cx="136.44" cy="18.85" r="14"/>
+    <circle cx="165.64" cy="38.36" r="14"/>
+    <circle cx="185.15" cy="67.56" r="14"/>
+  </g>
+
+  <!-- Interior blanco -->
+  <circle cx="102" cy="102" r="80" fill="#ffffff"/>
+
+  <!-- Anillo amarillo -->
+  <circle cx="102" cy="102" r="66" fill="none" stroke="#f6c90e" stroke-width="7"/>
+
+  <!-- Textos y monograma -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="700" fill="#b01e28" text-anchor="middle">
+    <text x="102" y="82" font-size="27" letter-spacing="-0.5">Mercadito</text>
+
+    <!-- P izquierda -->
+    <text x="62" y="150" font-size="66">P</text>
+
+    <!-- Cereza central (la 'y') -->
+    <path d="M102 120 C 104 108, 110 100, 120 95" fill="none" stroke="#35a63e" stroke-width="3.4" stroke-linecap="round"/>
+    <ellipse cx="124" cy="94" rx="6" ry="3.4" fill="#35a63e" transform="rotate(-24 124 94)"/>
+    <circle cx="102" cy="136" r="16" fill="#b01e28"/>
+    <text x="102" y="142" font-size="18" fill="#ffffff" font-style="italic">y</text>
+
+    <!-- P derecha -->
+    <text x="142" y="150" font-size="66">P</text>
+
+    <!-- Desde 2018 -->
+    <rect x="62" y="166" width="80" height="16" rx="8" fill="none" stroke="#b01e28" stroke-width="1.6"/>
+    <text x="102" y="178" font-size="9.5" letter-spacing="1.5" font-family="Verdana, Geneva, sans-serif" font-weight="600">DESDE 2018</text>
+  </g>
+</svg>
