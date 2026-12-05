@@ -8,6 +8,23 @@ le falta comprar** y **por qué cambió su stock**, sin tener que llevar cuentas
 
 ---
 
+## Documentación
+
+El README cuenta el producto; las reglas viven en `docs/`.
+
+| Documento | Para qué |
+|---|---|
+| `docs/requerimientos.md` | qué debe hacer el sistema (RF/RNF/reglas) y qué prueba lo cubre |
+| `docs/alcance.md` | qué queda fuera y bajo qué condición se revisa |
+| `docs/arquitectura.md` | stack, 9 decisiones con su motivo y condición de escape, deuda técnica |
+| `docs/metodologia.md` | cómo se trabaja: rebanadas, test-first, commits, releases, reglas de migración |
+| `docs/hoja-de-ruta.md` | qué sigue, en fases verificables |
+| `docs/modelo-datos.md` | tablas y relaciones |
+| `docs/manual.md` | uso para el dueño del almacén |
+| `AGENTS.md` | contexto operativo para asistentes de IA (comandos, fronteras) |
+
+---
+
 ## 1. Qué hace
 
 **Vender.** Buscar o escanear el producto, armar el carrito, cobrar en efectivo,
